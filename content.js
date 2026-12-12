@@ -7,8 +7,9 @@ window.portfolio = {
     university: "",
     program: "",
     github: "https://github.com/Nick43114",
-    telegram: "",
-    email: "",
+    telegram: "https://t.me/+18144836344",
+    email: "mikitabilij@gmail.com",
+    phone: "+380997258005",
   },
 
   // Приклад запису про курс: { title: "Назва", detail: "Школа · рік", url: "https://…" }

@@ -18,13 +18,13 @@ function publicLink(label, value, className, local = false) {
 
   try {
     const url = new URL(value, local ? document.baseURI : undefined);
-    const allowed = ["https:", "http:", "mailto:"].includes(url.protocol)
+    const allowed = ["https:", "http:", "mailto:", "tel:"].includes(url.protocol)
       || (local && url.protocol === "file:");
     if (!allowed) return null;
 
     const anchor = node("a", className, label);
     anchor.href = url.href;
-    if (url.protocol !== "mailto:") {
+    if (!["mailto:", "tel:"].includes(url.protocol)) {
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
       const icon = node("span", "", "↗");
@@ -57,6 +57,7 @@ const availableContacts = [
   publicLink("Telegram", profile.telegram, "contact-link"),
   publicLink("GitHub", profile.github, "contact-link"),
   publicLink("Електронна пошта", profile.email ? "mailto:" + profile.email : "", "contact-link"),
+  publicLink("+380 99 725 80 05", profile.phone ? "tel:" + profile.phone : "", "contact-link"),
 ].filter(Boolean);
 contactLinks.append(...availableContacts);
 document.querySelector("#contact-note").hidden = availableContacts.length > 0;
