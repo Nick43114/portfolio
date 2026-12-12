@@ -76,7 +76,7 @@ h2 { margin: 0; font-size: clamp(2.05rem, 4.4vw, 3.65rem); line-height: 1.05; le
 .project-type { font: 500 .66rem var(--mono); color: #c6afd9; text-transform: uppercase; letter-spacing: .09em; }
 .case-open { justify-self: start; margin-top: 8px; padding: 3px 0; cursor: pointer; border: 0; color: #e0cdff; background: transparent; font-size: .85rem; }
 .case-open:hover { text-decoration: underline; }
-.project-cover { --h: 265; position: relative; overflow: hidden; display: grid; place-items: center; min-height: 172px; aspect-ratio: 2.05; border-radius: 9px; background: radial-gradient(ellipse at 50% 65%, hsl(var(--h) 36% 29%), hsl(var(--h) 35% 13%) 76%); }
+.project-cover { --h: 265; position: relative; overflow: hidden; display: grid; place-items: center; min-height: 172px; aspect-ratio: 2.05; width: 100%; border-radius: 9px; background: radial-gradient(ellipse at 50% 65%, hsl(var(--h) 36% 29%), hsl(var(--h) 35% 13%) 76%); }
 .project-cover[data-variant="blue"] { --h: 214; }
 .project-cover[data-variant="bronze"] { --h: 26; }
 .project-cover[data-variant="teal"] { --h: 172; }
@@ -103,6 +103,10 @@ h2 { margin: 0; font-size: clamp(2.05rem, 4.4vw, 3.65rem); line-height: 1.05; le
 .education-icon { display: grid; place-items: center; height: 39px; width: 39px; flex: 0 0 auto; border: 1px solid #4b3a64; background: #241b34; color: var(--accent); border-radius: 8px; font-size: 22px; }
 .education h3 { margin: 0; font-size: 1rem; font-weight: 630; }
 .education p, .courses small { display: block; margin: 3px 0 0; color: var(--muted); font-size: .86rem; }
+.facts { padding: 0; margin: 16px 0 0; list-style: none; }
+.facts li { display: flex; align-items: baseline; gap: 13px; border-top: 1px solid var(--line); padding: 11px 0; }
+.facts li:last-child { padding-bottom: 0; }
+.facts b { flex: 0 0 39px; text-align: center; font: 600 .78rem var(--mono); color: var(--accent); }
 .courses { display: grid; padding: 0; margin: 18px 0 0; list-style: none; }
 .courses li { border-top: 1px solid var(--line); padding: 12px 0 0; }
 .courses li + li { margin-top: 12px; }
