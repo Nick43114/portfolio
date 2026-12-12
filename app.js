@@ -43,9 +43,9 @@ function put(selector, value) {
 
 if (profile.name) {
   put("[data-brand]", profile.name);
-  put("[data-eyebrow]", profile.name + " · портфолио разработчика");
-  put("[data-footer]", profile.name + " · портфолио");
-  document.title = profile.name + " — сайты и Telegram-боты";
+  put("[data-eyebrow]", profile.name + " · портфоліо розробника");
+  put("[data-footer]", profile.name + " · портфоліо");
+  document.title = profile.name + " — сайти й Telegram-боти";
 }
 put("[data-intro]", profile.intro);
 put("[data-bio]", profile.bio);
@@ -56,7 +56,7 @@ const contactLinks = document.querySelector("#contact-links");
 const availableContacts = [
   publicLink("Telegram", profile.telegram, "contact-link"),
   publicLink("GitHub", profile.github, "contact-link"),
-  publicLink("Почта", profile.email ? "mailto:" + profile.email : "", "contact-link"),
+  publicLink("Електронна пошта", profile.email ? "mailto:" + profile.email : "", "contact-link"),
 ].filter(Boolean);
 contactLinks.append(...availableContacts);
 document.querySelector("#contact-note").hidden = availableContacts.length > 0;
@@ -71,10 +71,10 @@ for (const course of courses) {
 }
 courseList.hidden = !courseList.childElementCount;
 
-const plural = new Intl.PluralRules("ru");
+const plural = new Intl.PluralRules("uk");
 for (const [type, forms] of Object.entries({
-  web: { one: "сайт", few: "сайта", many: "сайтов" },
-  bot: { one: "Telegram-бот", few: "Telegram-бота", many: "Telegram-ботов" },
+  web: { one: "сайт", few: "сайти", many: "сайтів" },
+  bot: { one: "Telegram-бот", few: "Telegram-боти", many: "Telegram-ботів" },
 })) {
   const counter = document.querySelector("[data-" + type + "-count]");
   const count = projects.filter(project => project.type === type).length;
@@ -109,8 +109,8 @@ function showCase(project) {
   if (project.summary) caseContent.append(node("p", "", project.summary));
 
   const sections = [
-    ["Задача", project.task],
-    ["Реализация", project.implementation],
+    ["Завдання", project.task],
+    ["Реалізація", project.implementation],
     ["Результат", project.result],
   ];
   for (const [heading, value] of sections) {
@@ -119,13 +119,13 @@ function showCase(project) {
 
   if (project.stack.length) {
     const stack = node("ul", "stack");
-    stack.setAttribute("aria-label", "Технологии");
+    stack.setAttribute("aria-label", "Технології");
     stack.append(...project.stack.map(technology => node("li", "", technology)));
     caseContent.append(stack);
   }
 
   const links = [
-    publicLink(project.type === "bot" ? "Открыть бота" : "Посмотреть сайт", project.demo, "case-link"),
+    publicLink(project.type === "bot" ? "Відкрити бота" : "Переглянути сайт", project.demo, "case-link"),
     publicLink("Код на GitHub", project.repository, "case-link"),
   ].filter(Boolean);
   if (links.length) {
@@ -135,7 +135,7 @@ function showCase(project) {
   }
 
   if (caseContent.childElementCount === 2) {
-    caseContent.append(node("p", "", "Описание и ссылки для этого проекта пока не добавлены."));
+    caseContent.append(node("p", "", "Опис і посилання на цей проєкт з’являться згодом."));
   }
   dialog.showModal();
 }
@@ -144,9 +144,9 @@ function projectCard(project) {
   const card = node("article", "project");
   card.dataset.type = project.type;
   const body = node("div", "project-body");
-  const open = node("button", "case-open", "Открыть кейс");
+  const open = node("button", "case-open", "Переглянути кейс");
   open.type = "button";
-  open.setAttribute("aria-label", "Открыть кейс «" + project.title + "»");
+  open.setAttribute("aria-label", "Переглянути кейс «" + project.title + "»");
   open.setAttribute("aria-haspopup", "dialog");
   const arrow = node("span", "", " ↗");
   arrow.setAttribute("aria-hidden", "true");
@@ -163,8 +163,8 @@ function projectCard(project) {
 function renderProjects(type) {
   const matches = projects.filter(project => type === "all" || project.type === type);
   list.replaceChildren(...matches.map(projectCard));
-  if (!matches.length) list.append(node("p", "muted", "В этой категории пока нет работ."));
-  status.textContent = "Показано проектов: " + matches.length;
+  if (!matches.length) list.append(node("p", "muted", "У цій категорії поки немає робіт."));
+  status.textContent = "Кількість проєктів на сторінці — " + matches.length;
 }
 for (const filter of filters) {
   filter.addEventListener("click", () => {

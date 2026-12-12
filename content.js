@@ -1,4 +1,4 @@
-// Данные портфолио. Пустые поля скрываются или обозначаются как незаполненные.
+// Дані портфоліо. Необов’язкові поля можна залишити порожніми.
 window.portfolio = {
   profile: {
     name: "Nick43114",
@@ -11,33 +11,33 @@ window.portfolio = {
     email: "",
   },
 
-  // Когда появится курс: { title: "Название", detail: "Школа · год", url: "https://…" }
+  // Приклад запису про курс: { title: "Назва", detail: "Школа · рік", url: "https://…" }
   courses: [],
 
   projects: [
     {
       id: "site-1", type: "web", variant: "violet", title: "АвтоПрестиж",
-      summary: "Каталог услуг автоэлектрика с ценами, длительностью работ и переходом к записи.", task: "", implementation: "Из карточки диагностики или ремонта посетитель переходит к записи на выбранную услугу.", result: "",
+      summary: "Каталог послуг автоелектрика з цінами, тривалістю робіт та онлайн-записом.", task: "", implementation: "Кожна картка містить опис робіт, орієнтовну ціну й тривалість. Кнопка запису відкриває форму з уже вибраною послугою.", result: "",
       stack: ["JavaScript"], demo: "https://nick43114.github.io/STO/", repository: "https://github.com/Nick43114/STO", image: "", imageAlt: "",
     },
     {
       id: "site-2", type: "web", variant: "blue", title: "Світла Усмішка",
-      summary: "Сайт стоматологии с выбором процедуры и времени приёма.", task: "", implementation: "На главной виден ближайший свободный час. В форме записи посетитель выбирает одну из девяти процедур и видит её длительность.", result: "",
+      summary: "Сайт стоматології, де пацієнт може вибрати процедуру та час прийому.", task: "", implementation: "На головній сторінці видно найближчий вільний час. Форма запису пропонує дев’ять процедур і показує тривалість кожної.", result: "",
       stack: ["JavaScript"], demo: "https://nick43114.github.io/dental-site/", repository: "https://github.com/Nick43114/dental-site", image: "", imageAlt: "",
     },
     {
       id: "site-3", type: "web", variant: "bronze", title: "AutoGlow Detailing",
-      summary: "Сайт детейлинг-студии с галереей работ и пошаговой записью.", task: "", implementation: "В каталоге можно сравнить стоимость и длительность услуг, посмотреть работы студии и перейти к выбору дня и времени.", result: "",
+      summary: "Сайт студії автодетейлінгу з галереєю робіт та онлайн-записом.", task: "", implementation: "Відвідувач може переглянути роботи студії, порівняти послуги за ціною й тривалістю, а потім вибрати день і час візиту.", result: "",
       stack: ["JavaScript"], demo: "https://nick43114.github.io/detailing/", repository: "https://github.com/Nick43114/detailing", image: "", imageAlt: "",
     },
     {
       id: "bot-1", type: "bot", variant: "teal", title: "Trader",
-      summary: "Криптовалютный помощник в Telegram с описанием на украинском и английском.", task: "", implementation: "", result: "",
+      summary: "Telegram-помічник для роботи з криптовалютами. Опис бота доступний українською та англійською.", task: "", implementation: "", result: "",
       stack: ["Telegram"], demo: "https://t.me/OPumpDetectorO_bot", repository: "", image: "", imageAlt: "",
     },
     {
-      id: "bot-2", type: "bot", variant: "rose", title: "Доставка пиццы",
-      summary: "Telegram-бот для пиццерии на Python.", task: "", implementation: "Код бота и модуль работы с базой данных вынесены в отдельные файлы. Исходники доступны на GitHub.", result: "",
+      id: "bot-2", type: "bot", variant: "rose", title: "Доставка піци",
+      summary: "Бот для піцерії, написаний на Python.", task: "", implementation: "Логіку бота та роботу з базою даних розділено на два модулі. Вихідний код доступний на GitHub.", result: "",
       stack: ["Python"], demo: "", repository: "https://github.com/Nick43114/pizza-delivery-bot", image: "", imageAlt: "",
     },
   ],
