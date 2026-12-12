@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Портфолио разработчика. Сайты, Telegram-боты, опыт и образование.">
+  <meta name="robots" content="noindex">
+  <title>Портфолио — сайты и Telegram-боты</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./content.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <header class="top" id="top">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span data-brand>Портфолио</span></a>
+      <nav aria-label="Основная навигация">
+        <a href="#projects">Работы</a>
+        <a href="#about">Обо мне</a>
+      </nav>
+      <a class="nav-contact" href="#contact">Контакты <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="label hero-label"><i aria-hidden="true"></i><span data-eyebrow>Портфолио разработчика</span></p>
+        <h1 id="hero-title">Создаю сайты<br>и <span>Telegram-ботов<span class="period">.</span></span></h1>
+        <p class="intro" data-intro>В портфолио собраны мои работы по веб-разработке и автоматизации в Telegram.</p>
+        <a class="primary" href="#projects">Смотреть работы <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-grid"></div>
+        <canvas id="mesh" width="650" height="500"></canvas>
+        <b class="cross top-left">+</b><b class="cross bottom-right">+</b>
+      </div>
+      <div class="hero-stats" aria-label="Работы по направлениям">
+        <span><strong data-web-count>3</strong> сайта</span>
+        <span><strong data-bot-count>2</strong> Telegram-бота</span>
+      </div>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <div><p class="label section-label">Портфолио</p><h2 id="projects-title">Мои работы<span class="period">.</span></h2></div>
+        <div class="filters" role="group" aria-label="Фильтр проектов">
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="web" aria-pressed="false">Сайты</button>
+          <button type="button" data-filter="bot" aria-pressed="false">Боты</button>
+        </div>
+      </div>
+      <p id="status" class="sr-only" role="status"></p>
+      <div class="projects" id="project-list"></div>
+      <noscript><p class="muted">Включите JavaScript, чтобы открыть каталог проектов.</p></noscript>
+    </section>
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div><p class="label section-label">Опыт и образование</p><h2 id="about-title">Обо мне<span class="period">.</span></h2>
+        <p class="body-copy" data-bio>Учусь в университете и развиваюсь в разработке через собственные проекты. Работаю с двумя форматами: сайтами и Telegram-ботами.</p>
+      </div>
+      <div class="education">
+        <div class="education-line"><span class="education-icon" aria-hidden="true">◇</span><div><h3 data-university>Университет</h3><p data-program>Высшее образование · учусь</p></div></div>
+        <ul class="courses" id="courses" aria-label="Курсы" hidden></ul>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div><h2 id="contact-title">Обсудим проект<span class="period">?</span></h2>
+        <p id="contact-note">Публичные контакты пока не указаны.</p></div>
+      <div class="contact-links" id="contact-links"></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span data-footer>Портфолио разработчика</span><a href="#top">Наверх <span aria-hidden="true">↑</span></a></footer>
+  <dialog id="case-dialog" aria-labelledby="case-title">
+    <div class="case-shell">
+      <button class="close" type="button" aria-label="Закрыть кейс" autofocus>×</button>
+      <div id="case-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>
