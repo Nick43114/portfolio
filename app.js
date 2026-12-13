@@ -1,246 +1,120 @@
-const { profile, projects, courses } = window.portfolio;
-const typeLabel = { web: "Веб-сайт", bot: "Telegram-бот" };
-const list = document.querySelector("#project-list");
-const status = document.querySelector("#status");
-const filters = [...document.querySelectorAll("[data-filter]")];
-const dialog = document.querySelector("#case-dialog");
-const caseContent = document.querySelector("#case-content");
+const { profile, projects } = window.portfolio;
+const $ = selector => document.querySelector(selector);
+const el = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+};
+const link = (text, href) => {
+  const a = el("a", "", text);
+  a.href = href;
+  if (href.startsWith("http")) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+  return a;
+};
+document.documentElement.classList.add("js");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function node(tag, className, value) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (value) element.textContent = value;
-  return element;
-}
-
-function publicLink(label, value, className, local = false) {
-  if (!value) return null;
-
-  try {
-    const url = new URL(value, local ? document.baseURI : undefined);
-    const allowed = ["https:", "http:", "mailto:"].includes(url.protocol)
-      || (local && url.protocol === "file:");
-    if (!allowed) return null;
-
-    const anchor = node("a", className, label);
-    anchor.href = url.href;
-    if (url.protocol !== "mailto:") {
-      anchor.target = "_blank";
-      anchor.rel = "noopener noreferrer";
-      const icon = node("span", "", "↗");
-      icon.setAttribute("aria-hidden", "true");
-      if (className) anchor.append(icon);
-    }
-    return anchor;
-  } catch {
-    return null;
-  }
-}
-
-function put(selector, value) {
-  if (value) document.querySelector(selector).textContent = value;
-}
-
-if (profile.name) {
-  put("[data-brand]", profile.name);
-  put("[data-eyebrow]", profile.name + " · портфоліо розробника");
-  put("[data-footer]", profile.name + " · портфоліо");
-  document.title = profile.name + " — сайти й Telegram-боти";
-}
-put("[data-intro]", profile.intro);
-put("[data-bio]", profile.bio);
-put("[data-university]", profile.university);
-put("[data-program]", profile.program);
-
-const contactLinks = document.querySelector("#contact-links");
-const availableContacts = [
-  publicLink("Telegram", profile.telegram, "contact-link"),
-  publicLink("GitHub", profile.github, "contact-link"),
-  publicLink("Електронна пошта", profile.email ? "mailto:" + profile.email : "", "contact-link"),
-].filter(Boolean);
-contactLinks.append(...availableContacts);
-document.querySelector("#contact-note").hidden = availableContacts.length > 0;
-
-const courseList = document.querySelector("#courses");
-for (const course of courses) {
-  if (!course.title) continue;
-  const item = node("li");
-  item.append(publicLink(course.title, course.url, "", true) || node("strong", "", course.title));
-  if (course.detail) item.append(node("small", "", course.detail));
-  courseList.append(item);
-}
-courseList.hidden = !courseList.childElementCount;
-
-const plural = new Intl.PluralRules("uk");
-for (const [type, forms] of Object.entries({
-  web: { one: "сайт", few: "сайти", many: "сайтів" },
-  bot: { one: "Telegram-бот", few: "Telegram-боти", many: "Telegram-ботів" },
-})) {
-  const counter = document.querySelector("[data-" + type + "-count]");
-  const count = projects.filter(project => project.type === type).length;
-  counter.textContent = String(count);
-  counter.parentElement.replaceChildren(counter, " " + forms[plural.select(count)]);
-}
-
-function coverFor(project) {
-  const cover = node("div", "project-cover");
-  cover.dataset.variant = project.variant;
-  const mock = node("div", project.type === "bot" ? "mock chat" : "mock");
-  mock.setAttribute("aria-hidden", "true");
-  mock.append(node("i"), node("b"), node("em"));
-  cover.append(mock);
-
-  if (project.image) {
-    const img = node("img");
-    img.alt = project.imageAlt || "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.addEventListener("error", () => img.remove(), { once: true });
-    img.src = project.image;
-    cover.append(img);
-  }
-  return cover;
-}
-
-function showCase(project) {
-  const title = node("h2", "", project.title);
-  title.id = "case-title";
-  caseContent.replaceChildren(node("span", "project-type", typeLabel[project.type]), title);
-  if (project.summary) caseContent.append(node("p", "", project.summary));
-
-  const sections = [
-    ["Завдання", project.task],
-    ["Реалізація", project.implementation],
-    ["Результат", project.result],
-  ];
-  for (const [heading, value] of sections) {
-    if (value) caseContent.append(node("h3", "", heading), node("p", "", value));
-  }
-
-  if (project.stack.length) {
-    const stack = node("ul", "stack");
-    stack.setAttribute("aria-label", "Технології");
-    stack.append(...project.stack.map(technology => node("li", "", technology)));
-    caseContent.append(stack);
-  }
-
-  const links = [
-    publicLink(project.type === "bot" ? "Відкрити бота" : "Переглянути сайт", project.demo, "case-link"),
-    publicLink("Код на GitHub", project.repository, "case-link"),
-  ].filter(Boolean);
-  if (links.length) {
-    const linkRow = node("div", "case-links");
-    linkRow.append(...links);
-    caseContent.append(linkRow);
-  }
-
-  if (caseContent.childElementCount === 2) {
-    caseContent.append(node("p", "", "Опис і посилання на цей проєкт з’являться згодом."));
-  }
-  dialog.showModal();
-}
-
-function projectCard(project) {
-  const card = node("article", "project");
-  card.dataset.type = project.type;
-  const body = node("div", "project-body");
-  const open = node("button", "case-open", "Переглянути кейс");
-  open.type = "button";
-  open.setAttribute("aria-label", "Переглянути кейс «" + project.title + "»");
-  open.setAttribute("aria-haspopup", "dialog");
-  const arrow = node("span", "", " ↗");
-  arrow.setAttribute("aria-hidden", "true");
-  open.append(arrow);
-  open.addEventListener("click", () => showCase(project));
-
-  body.append(node("span", "project-type", typeLabel[project.type]), node("h3", "", project.title));
-  if (project.summary) body.append(node("p", "", project.summary));
-  const telegram = project.type === "bot" && project.demo
-    ? publicLink("Відкрити в Telegram ", project.demo, "case-open")
-    : null;
-  body.append(telegram || open);
-  card.append(coverFor(project), body);
+// Роботи
+$("#projects").append(...projects.map((project, index) => {
+  const card = el("article", "card");
+  card.style.cssText = `--i:${index};--bg:${project.bg};--fg:${project.fg}`;
+  const text = el("div");
+  text.append(el("h3", "", project.title), el("p", "", project.summary));
+  if (project.implementation) text.append(el("p", "", project.implementation));
+  const links = el("div", "links");
+  if (project.demo) links.append(link(project.type === "bot" ? "Відкрити бота" : "Відкрити сайт", project.demo));
+  if (project.repository) links.append(link("Код на GitHub", project.repository));
+  text.append(links);
+  const shot = el("div", "shot");
+  const image = el("img");
+  image.src = project.image;
+  image.alt = project.imageAlt;
+  shot.append(image);
+  card.append(text, shot);
   return card;
-}
+}));
 
-function renderProjects(type) {
-  const matches = projects.filter(project => type === "all" || project.type === type);
-  list.replaceChildren(...matches.map(projectCard));
-  if (!matches.length) list.append(node("p", "muted", "У цій категорії поки немає робіт."));
-  status.textContent = "Кількість проєктів на сторінці — " + matches.length;
+// Контакти
+const contacts = [
+  ["Telegram", "Написати в чат", profile.telegram],
+  ["Пошта", profile.email, profile.email && "mailto:" + profile.email],
+  ["Телефон", profile.phone, profile.phone && "tel:" + profile.phone],
+  ["GitHub", "Nick43114", profile.github],
+];
+for (const [title, value, href] of contacts) {
+  if (!href) continue;
+  const row = link("", href);
+  row.className = "row";
+  row.append(el("b", "", title), el("span", "", value));
+  $("#contacts").append(row);
 }
-for (const filter of filters) {
-  filter.addEventListener("click", () => {
-    for (const button of filters) button.setAttribute("aria-pressed", String(button === filter));
-    renderProjects(filter.dataset.filter);
-  });
-}
-dialog.querySelector(".close").addEventListener("click", () => dialog.close());
-dialog.addEventListener("click", event => {
-  if (event.target !== dialog) return;
-  const bounds = dialog.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right
-    || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+$("#copy").addEventListener("click", async event => {
+  try { await navigator.clipboard.writeText(profile.email); event.target.textContent = "Пошту скопійовано"; }
+  catch { event.target.textContent = profile.email; }
 });
-renderProjects("all");
 
-function drawHero() {
-  const canvas = document.querySelector("#mesh");
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = 650 * ratio;
-  canvas.height = 500 * ratio;
-  ctx.scale(ratio, ratio);
-  ctx.lineCap = "round";
-  const segments = [];
-
-  // Project a warped torus and paint the back wires before the front wires.
-  function project(u, v) {
-    const radius = 147 + 16 * Math.cos(3 * u + .6);
-    const tube = 47 + 15 * Math.sin(2 * u - .2);
-    const circumference = radius + tube * Math.cos(v);
-    const x = circumference * Math.cos(u);
-    const y = circumference * Math.sin(u);
-    const z = tube * Math.sin(v) + 25 * Math.sin(2 * u + .65);
-    const tiltedY = y * .69 - z * .724;
-    const tiltedZ = y * .724 + z * .69;
-    const perspective = 570 / (570 - tiltedZ);
-    return {
-      x: 355 + (x * .93 + tiltedY * .37) * perspective,
-      y: 241 + (-x * .37 + tiltedY * .93) * perspective,
-      z: tiltedZ,
-    };
-  }
-
-  function wire(u1, v1, u2, v2, weight) {
-    const a = project(u1, v1);
-    const b = project(u2, v2);
-    segments.push({ a, b, depth: (a.z + b.z) / 2, weight });
-  }
-
-  const turn = 2 * Math.PI;
-  for (let u = 0; u < 112; u++) {
-    for (let v = 0; v < 15; v++) {
-      wire(u * turn / 112, v * turn / 15, (u + 1) * turn / 112, v * turn / 15, .95);
-    }
-  }
-  for (let u = 0; u < 59; u++) {
-    for (let v = 0; v < 24; v++) {
-      wire(u * turn / 59, v * turn / 24, u * turn / 59, (v + 1) * turn / 24, .74);
-    }
-  }
-  segments.sort((a, b) => a.depth - b.depth);
-
-  for (const { a, b, depth, weight } of segments) {
-    const strength = Math.max(0, Math.min(1, (depth + 135) / 285));
-    ctx.strokeStyle = "rgba(197,161,255," + (.15 + strength * strength * .66) * weight + ")";
-    ctx.lineWidth = .69 + .44 * strength;
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(b.x, b.y);
-    ctx.stroke();
-  }
+// Ім'я: літери жирнішають біля курсора
+const name = $("#name");
+const letters = [...name.textContent].map((char, index) => {
+  const span = el("span", "ch", char);
+  span.style.setProperty("--i", index);
+  return span;
+});
+name.replaceChildren(...letters);
+function weigh(x) {
+  const reach = innerWidth * 0.22;
+  const centers = letters.map(l => { const r = l.getBoundingClientRect(); return r.left + r.width / 2; });
+  letters.forEach((l, i) => l.style.setProperty("--w", Math.round(300 + 600 * Math.max(0, 1 - Math.abs(x - centers[i]) / reach))));
 }
-drawHero();
+if (!calm) {
+  let touched = false;
+  const hero = $(".hero");
+  hero.addEventListener("pointermove", event => {
+    touched = true;
+    weigh(event.clientX);
+    $(".ring").style.setProperty("--mx", (event.clientX / innerWidth - 0.5) * -40 + "px");
+    $(".ring").style.setProperty("--my", (event.clientY / innerHeight - 0.5) * -40 + "px");
+  });
+  // поки курсора немає (і на телефоні) хвиля рухається сама
+  const wave = time => {
+    if (!touched && scrollY < innerHeight) weigh((Math.sin(time / 900) * 0.5 + 0.5) * innerWidth);
+    requestAnimationFrame(wave);
+  };
+  setTimeout(() => requestAnimationFrame(wave), 1500);
+  hero.addEventListener("pointerleave", () => { touched = false; });
+}
+
+// Стрічка, слова «Про мене», стопка карток
+const story = $("#story");
+const words = story.textContent.split(" ").map(word => el("span", "wd", word));
+story.replaceChildren(...words.flatMap(word => [word, " "]));
+const cards = [...document.querySelectorAll(".card")];
+const track = $("#track");
+let offset = 0, last = scrollY, boost = 0;
+function onScroll() {
+  const box = story.getBoundingClientRect();
+  const progress = (innerHeight * 0.85 - box.top) / (box.height + innerHeight * 0.3);
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  words.forEach((word, i) => word.classList.toggle("on", atEnd || i < progress * words.length));
+  cards.forEach((card, i) => {
+    const next = cards[i + 1];
+    const covered = next ? Math.max(0, Math.min(1, 1 - (next.getBoundingClientRect().top - card.getBoundingClientRect().top) / card.offsetHeight)) : 0;
+    card.style.transform = calm ? "" : `scale(${1 - covered * 0.06})`;
+  });
+  boost = Math.min(14, boost + Math.abs(scrollY - last) * 0.08);
+  last = scrollY;
+}
+addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+if (!calm) requestAnimationFrame(function roll() {
+  offset = (offset + 0.7 + boost) % (track.scrollWidth / 2);
+  boost *= 0.92;
+  track.style.transform = `translateX(${-offset}px)`;
+  requestAnimationFrame(roll);
+});
+
+// Годинник
+const tick = () => { $("#clock").textContent = new Intl.DateTimeFormat("uk", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Kyiv" }).format(new Date()); };
+tick();
+setInterval(tick, 15000);

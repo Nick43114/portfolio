@@ -3,79 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="Портфоліо розробника. Сайти, Telegram-боти, досвід та освіта.">
+  <meta name="description" content="Микита: сайти з онлайн-записом і Telegram-боти.">
   <meta name="robots" content="noindex">
-  <title>Портфоліо — сайти й Telegram-боти</title>
+  <title>Микита — сайти й Telegram-боти</title>
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./content.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Перейти до вмісту</a>
-  <header class="top" id="top">
-    <div class="wrap bar">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span><span data-brand>Портфоліо</span></a>
-      <nav aria-label="Основна навігація">
-        <a href="#projects">Роботи</a>
-        <a href="#about">Про мене</a>
-      </nav>
-      <a class="nav-contact" href="#contact">Контакти <span aria-hidden="true">↗</span></a>
-    </div>
+  <a class="skip" href="#works">Перейти до робіт</a>
+  <header class="bar">
+    <a href="#top">Полтава <time id="clock"></time></a>
+    <nav aria-label="Основна навігація"><a href="#works">Роботи</a><a href="#about">Про мене</a><a href="#contact">Контакти</a></nav>
   </header>
-  <main id="main" class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-content">
-        <p class="label hero-label"><i aria-hidden="true"></i><span data-eyebrow>Портфоліо розробника</span></p>
-        <h1 id="hero-title">Створюю сайти<br>й <span>Telegram-ботів<span class="period">.</span></span></h1>
-        <p class="intro" data-intro>Розробляю сайти, де можна вибрати послугу й записатися онлайн, та ботів, які допомагають виконувати щоденні завдання в Telegram.</p>
-        <a class="primary" href="#projects">Переглянути роботи <span aria-hidden="true">↘</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-grid"></div>
-        <canvas id="mesh" width="650" height="500"></canvas>
-        <b class="cross top-left">+</b><b class="cross bottom-right">+</b>
-      </div>
-      <div class="hero-stats" aria-label="Роботи за напрямами">
-        <span><strong data-web-count>3</strong> сайти</span>
-        <span><strong data-bot-count>1</strong> Telegram-бот</span>
+  <main>
+    <section class="hero" id="top">
+      <div class="ring" aria-hidden="true"></div>
+      <h1 aria-label="Микита"><span class="mask" id="name" aria-hidden="true">МИКИТА</span></h1>
+      <div class="intro">
+        <p>Роблю сайти, де клієнт записується сам, і Telegram-ботів.</p>
+        <a class="btn" href="#works">Дивитися роботи</a>
       </div>
     </section>
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <div><p class="label section-label">Портфоліо</p><h2 id="projects-title">Мої роботи<span class="period">.</span></h2></div>
-        <div class="filters" role="group" aria-label="Фільтр проєктів">
-          <button type="button" data-filter="all" aria-pressed="true">Усі</button>
-          <button type="button" data-filter="web" aria-pressed="false">Сайти</button>
-          <button type="button" data-filter="bot" aria-pressed="false">Боти</button>
-        </div>
-      </div>
-      <p id="status" class="sr-only" role="status"></p>
-      <div class="projects" id="project-list"></div>
-      <noscript><p class="muted">Увімкніть JavaScript, щоб переглянути проєкти.</p></noscript>
+    <div class="ticker" aria-hidden="true"><div class="track" id="track"><span>Сайти</span><span>Telegram-боти</span><span>Онлайн-запис</span><span>Сайти</span><span>Telegram-боти</span><span>Онлайн-запис</span></div></div>
+    <section class="works" id="works">
+      <h2>Мої роботи</h2>
+      <div id="projects"></div>
+      <noscript><p>Увімкніть JavaScript, щоб побачити роботи.</p></noscript>
     </section>
-    <section class="section about" id="about" aria-labelledby="about-title">
-      <div><p class="label section-label">Досвід та освіта</p><h2 id="about-title">Про мене<span class="period">.</span></h2>
-        <p class="body-copy" data-bio>Навчаюся в Полтавській політехніці імені Юрія Кондратюка за двома спеціальностями. Паралельно розробляю сайти й Telegram-ботів.</p>
-      </div>
-      <div class="education">
-        <div class="education-line"><span class="education-icon" aria-hidden="true">◇</span><div><h3 data-university>Полтавська політехніка імені Юрія Кондратюка</h3><div data-program><p>J8 · Автомобільний транспорт</p><p>D2 · Фінанси</p></div>
-        <p class="language-certificate">Маю сертифікат з англійської мови рівня B2.</p></div></div>
-        <ul class="courses" id="courses" aria-label="Курси" hidden></ul>
-      </div>
+    <section class="about" id="about">
+      <h2>Про мене</h2>
+      <p class="story" id="story">Я Микита, студент першого курсу в Полтаві. Здобуваю одразу дві освіти: автомобільний транспорт і фінанси. А ще роблю сайти, на яких людина обирає послугу та час і записується без дзвінків.</p>
+      <ul class="facts">
+        <li><b>Освіта</b><span>Полтавська політехніка імені Юрія Кондратюка: J8 «Автомобільний транспорт» і D2 «Фінанси»</span></li>
+        <li><b>Англійська</b><span>Рівень B2, маю сертифікат</span></li>
+        <li><b>Що роблю</b><span>Сайти з каталогом послуг та онлайн-записом, Telegram-боти на Python</span></li>
+      </ul>
     </section>
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <div><h2 id="contact-title">Обговоримо проєкт<span class="period">?</span></h2>
-        <p id="contact-note">Контактні дані з’являться тут.</p></div>
-      <div class="contact-links" id="contact-links"></div>
+    <section class="contact" id="contact">
+      <h2>Напишіть мені</h2>
+      <div id="contacts"></div>
+      <footer class="foot"><button class="btn" id="copy" type="button">Скопіювати пошту</button><a href="#top">Нагору</a></footer>
     </section>
   </main>
-  <footer class="wrap footer"><span data-footer>Портфоліо розробника</span><a href="#top">Нагору <span aria-hidden="true">↑</span></a></footer>
-  <dialog id="case-dialog" aria-labelledby="case-title">
-    <div class="case-shell">
-      <button class="close" type="button" aria-label="Закрити кейс" autofocus>×</button>
-      <div id="case-content"></div>
-    </div>
-  </dialog>
 </body>
 </html>
