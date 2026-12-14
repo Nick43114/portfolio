@@ -35,6 +35,14 @@ $("#projects").append(...projects.map((project, index) => {
   return card;
 }));
 
+for (const {author, text} of window.portfolio.reviews ?? []) {
+  const quote = el("figure");
+  quote.append(el("blockquote", "", text), el("figcaption", "", author));
+  $("#quotes").append(quote);
+}
+$("#review").href = "mailto:" + profile.email + "?subject=" + encodeURIComponent("Відгук про співпрацю") +
+  "&body=" + encodeURIComponent("Проєкт: \nМій відгук: \nЧи можна опублікувати відгук на сайті: \nЯк мене підписати: ");
+
 // Контакти
 const contacts = [
   ["Telegram", "Написати в чат", profile.telegram],
@@ -67,7 +75,8 @@ function weigh(x) {
   const centers = letters.map(l => { const r = l.getBoundingClientRect(); return r.left + r.width / 2; });
   letters.forEach((l, i) => l.style.setProperty("--w", Math.round(300 + 600 * Math.max(0, 1 - Math.abs(x - centers[i]) / reach))));
 }
-if (!calm) {
+const compact = matchMedia("(max-width: 820px), (pointer: coarse)");
+if (!calm && !compact.matches) {
   let touched = false;
   const hero = $(".hero");
   hero.addEventListener("pointermove", event => {
@@ -93,6 +102,7 @@ const cards = [...document.querySelectorAll(".card")];
 const track = $("#track");
 let offset = 0, last = scrollY, boost = 0;
 function onScroll() {
+  if (compact.matches || calm) return;
   const box = story.getBoundingClientRect();
   const progress = (innerHeight * 0.85 - box.top) / (box.height + innerHeight * 0.3);
   const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
@@ -106,6 +116,7 @@ function onScroll() {
   last = scrollY;
 }
 addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
 onScroll();
 if (!calm) requestAnimationFrame(function roll() {
   offset = (offset + 0.7 + boost) % (track.scrollWidth / 2);
@@ -113,8 +124,3 @@ if (!calm) requestAnimationFrame(function roll() {
   track.style.transform = `translateX(${-offset}px)`;
   requestAnimationFrame(roll);
 });
-
-// Годинник
-const tick = () => { $("#clock").textContent = new Intl.DateTimeFormat("uk", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Kyiv" }).format(new Date()); };
-tick();
-setInterval(tick, 15000);

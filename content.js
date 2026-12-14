@@ -1,5 +1,7 @@
 // Дані портфоліо. Необов’язкові поля можна залишити порожніми.
 window.portfolio = {
+  // Додавайте погоджені відгуки у форматі { author, text }.
+  reviews: [],
   profile: {
     name: "Микита",
     github: "https://github.com/Nick43114",
