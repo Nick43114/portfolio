@@ -1,4 +1,4 @@
-const { profile, projects } = window.portfolio;
+const { profile, projects, ui } = window.portfolio;
 const $ = selector => document.querySelector(selector);
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
@@ -23,8 +23,8 @@ $("#projects").append(...projects.map((project, index) => {
   text.append(el("h3", "", project.title), el("p", "", project.summary));
   if (project.implementation) text.append(el("p", "", project.implementation));
   const links = el("div", "links");
-  if (project.demo) links.append(link(project.type === "bot" ? "Відкрити бота" : "Відкрити сайт", project.demo));
-  if (project.repository) links.append(link("Код на GitHub", project.repository));
+  if (project.demo) links.append(link(project.type === "bot" ? ui[0] : ui[1], project.demo));
+  if (project.repository) links.append(link(ui[2], project.repository));
   text.append(links);
   const shot = el("div", "shot");
   const image = el("img");
@@ -40,14 +40,14 @@ for (const {author, text} of window.portfolio.reviews ?? []) {
   quote.append(el("blockquote", "", text), el("figcaption", "", author));
   $("#quotes").append(quote);
 }
-$("#review").href = "mailto:" + profile.email + "?subject=" + encodeURIComponent("Відгук про співпрацю") +
-  "&body=" + encodeURIComponent("Проєкт: \nМій відгук: \nЧи можна опублікувати відгук на сайті: \nЯк мене підписати: ");
+$("#review").href = "mailto:" + profile.email + "?subject=" + encodeURIComponent(ui[7]) +
+  "&body=" + encodeURIComponent(ui[8].split("|").join(": \n")+": ");
 
 // Контакти
 const contacts = [
-  ["Telegram", "Написати в чат", profile.telegram],
-  ["Пошта", profile.email, profile.email && "mailto:" + profile.email],
-  ["Телефон", profile.phone, profile.phone && "tel:" + profile.phone],
+  ["Telegram", ui[3], profile.telegram],
+  [ui[4], profile.email, profile.email && "mailto:" + profile.email],
+  [ui[5], profile.phone, profile.phone && "tel:" + profile.phone],
   ["GitHub", "Nick43114", profile.github],
 ];
 for (const [title, value, href] of contacts) {
@@ -58,7 +58,7 @@ for (const [title, value, href] of contacts) {
   $("#contacts").append(row);
 }
 $("#copy").addEventListener("click", async event => {
-  try { await navigator.clipboard.writeText(profile.email); event.target.textContent = "Пошту скопійовано"; }
+  try { await navigator.clipboard.writeText(profile.email); event.target.textContent = ui[6]; }
   catch { event.target.textContent = profile.email; }
 });
 
